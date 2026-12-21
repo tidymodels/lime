@@ -33,7 +33,7 @@ lime.data.frame <- function(
   if (is.null(preprocess)) {
     preprocess <- function(x) x
   }
-  assert_that(is.function(preprocess))
+  check_function(preprocess)
   explainer <- c(as.list(environment()), list(...))
   explainer$x <- NULL
   explainer$feature_type <- setNames(
@@ -141,7 +141,7 @@ explain.data.frame <- function(
   gower_pow = 1,
   ...
 ) {
-  assert_that(is.data_frame_explainer(explainer))
+  check_explainer(explainer, is.data_frame_explainer, "a data frame explainer")
   m_type <- model_type(explainer)
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
@@ -153,12 +153,9 @@ explain.data.frame <- function(
     n_labels <- 1
     labels <- NULL
   }
-  assert_that(
-    is.null(labels) + is.null(n_labels) == 1,
-    msg = "You need to choose between labels and n_labels parameters."
-  )
-  assert_that(is.count(n_features))
-  assert_that(is.count(n_permutations))
+  check_labels(labels, n_labels)
+  check_count(n_features)
+  check_count(n_permutations)
 
   if (is.null(kernel_width)) {
     kernel_width <- sqrt(ncol(x)) * 0.75

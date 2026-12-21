@@ -25,7 +25,6 @@ BugReports: https://github.com/tidymodels/lime/issues
 Depends: 
     R (>= 4.1)
 Imports: 
-    assertthat,
     ggplot2,
     glmnet,
     glue,
@@ -35,7 +34,7 @@ Imports:
     Matrix,
     methods,
     Rcpp,
-    rlang,
+    rlang (>= 1.1.0),
     stats,
     stringi,
     tools

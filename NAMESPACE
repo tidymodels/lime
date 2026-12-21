@@ -57,13 +57,6 @@ importFrom(Matrix,
   sparseMatrix
 )
 importFrom(Rcpp,sourceCpp)
-importFrom(assertthat,
-  assert_that,
-  is.count,
-  is.flag,
-  is.number,
-  is.string
-)
 importFrom(glmnet,
   coef.glmnet,
   cv.glmnet,

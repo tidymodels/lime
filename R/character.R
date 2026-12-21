@@ -53,10 +53,10 @@ lime.character <- function(
   if (is.null(preprocess)) {
     preprocess <- function(x) x
   }
-  assert_that(is.function(preprocess))
-  assert_that(is.function(tokenization))
-  assert_that(is.flag(keep_word_position))
-  assert_that(!is.null(model))
+  check_function(preprocess)
+  check_function(tokenization)
+  check_bool(keep_word_position)
+  check_model(model)
 
   explainer <- c(as.list(environment()), list(...))
   explainer$x <- NULL
@@ -81,7 +81,7 @@ explain.character <- function(
   single_explanation = FALSE,
   ...
 ) {
-  assert_that(is.text_explainer(explainer))
+  check_explainer(explainer, is.text_explainer, "a text explainer")
   m_type <- model_type(explainer)
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
@@ -93,12 +93,9 @@ explain.character <- function(
     n_labels <- 1
     labels <- NULL
   }
-  assert_that(
-    is.null(labels) + is.null(n_labels) == 1,
-    msg = "You need to choose between labels and n_labels parameters."
-  )
-  assert_that(is.count(n_features))
-  assert_that(is.count(n_permutations))
+  check_labels(labels, n_labels)
+  check_count(n_features)
+  check_count(n_permutations)
 
   if (single_explanation) {
     perm_per_case <- ceiling(n_permutations / length(x))
@@ -108,10 +105,9 @@ explain.character <- function(
       explainer$tokenization,
       explainer$keep_word_position
     )
-    assert_that(
-      length(case_perm$permutations) == n_permutations,
-      msg = "Incorrect number of permutations"
-    )
+    if (length(case_perm$permutations) != n_permutations) {
+      abort("Incorrect number of permutations.")
+    }
     case_ind <- list(seq_along(case_perm$permutations))
   } else {
     case_perm <- permute_cases(
@@ -120,10 +116,9 @@ explain.character <- function(
       explainer$tokenization,
       explainer$keep_word_position
     )
-    assert_that(
-      length(case_perm$permutations) == n_permutations * length(x),
-      msg = "Incorrect number of permutations"
-    )
+    if (length(case_perm$permutations) != n_permutations * length(x)) {
+      abort("Incorrect number of permutations.")
+    }
     case_ind <- local({
       case_range <- seq_along(x)
       case_ids <- unlist(lapply(case_range, rep, n_permutations))
@@ -138,11 +133,12 @@ explain.character <- function(
     ...
   )
   case_res <- set_labels(case_res, explainer$model)
-  assert_that(all(!is.na(case_res)), msg = "Predictions contains some NAs")
-  assert_that(
-    nrow(case_res) == length(case_perm$permutations),
-    msg = "Incorrect number of predictions"
-  )
+  if (anyNA(case_res)) {
+    abort("Predictions contain some `NA`s.")
+  }
+  if (nrow(case_res) != length(case_perm$permutations)) {
+    abort("Incorrect number of predictions.")
+  }
 
   res <- lapply(seq_along(case_ind), function(ind) {
     i <- case_ind[[ind]]

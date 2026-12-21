@@ -93,6 +93,38 @@ model_type.explainer <- function(x, ...) {
   model_type(x$model)
 }
 
+check_labels <- function(labels, n_labels, call = caller_env()) {
+  if (is.null(labels) + is.null(n_labels) != 1) {
+    abort(
+      "You need to choose between `labels` and `n_labels`.",
+      call = call
+    )
+  }
+}
+
+check_count <- function(x, arg = caller_arg(x), call = caller_env()) {
+  check_number_whole(x, min = 1, arg = arg, call = call)
+}
+
+check_model <- function(model, call = caller_env()) {
+  check_required(model, call = call)
+  if (is.null(model)) {
+    abort("`model` must not be `NULL`.", call = call)
+  }
+}
+
+check_explainer <- function(
+  x,
+  check,
+  what,
+  arg = caller_arg(x),
+  call = caller_env()
+) {
+  if (!check(x)) {
+    stop_input_type(x, what, arg = arg, call = call)
+  }
+}
+
 output_type <- function(x) {
   switch(
     model_type(x),

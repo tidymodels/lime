@@ -25,8 +25,11 @@ plot_text_explanations <- function(explanations, ...) {
   if (!requireNamespace('htmlwidgets', quietly = TRUE)) {
     stop('htmlwidgets is required for this functionality', call. = FALSE)
   }
-  assert_that(is.data.frame(explanations))
-  assert_that(!is.null(explanations$data))
+  check_data_frame(explanations)
+  if (is.null(explanations$data)) {
+    abort("`explanations` must have a `data` column.")
+  }
+  error_call <- current_env()
   original_text <- explanations$data
 
   text_highlighted_raw <- lapply(unique(explanations$case), function(id) {
@@ -34,9 +37,9 @@ plot_text_explanations <- function(explanations, ...) {
     original_text <- unique(current_case_df[["data"]])
     predicted_label <- unique(current_case_df[["label"]])
     predicted_label_prob <- unique(current_case_df[["label_prob"]])
-    assert_that(is.string(original_text))
-    assert_that(is.string(predicted_label))
-    assert_that(is.number(predicted_label_prob))
+    check_string(original_text, call = error_call)
+    check_string(predicted_label, call = error_call)
+    check_number_decimal(predicted_label_prob, call = error_call)
     info_prediction_text <- paste0(
       '<sub>Label predicted: ',
       predicted_label,
