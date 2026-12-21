@@ -68,7 +68,7 @@ model_permutations <- function(
     )
     # glmnet does not allow n_features=1
     if (length(features) == 1) {
-      x_fit = cbind(
+      x_fit <- cbind(
         "(Intercept)" = rep(1, nrow(x)),
         x[, features, drop = FALSE]
       )
@@ -157,7 +157,7 @@ select_f_fs <- function(x, y, weights, n_features) {
         next
       }
       if (length(features) == 0) {
-        x_fit = cbind("(Intercept)" = rep(1, nrow(x)), x[, j, drop = FALSE])
+        x_fit <- cbind("(Intercept)" = rep(1, nrow(x)), x[, j, drop = FALSE])
         fit <- glm.fit(x = x_fit, y = y, weights = weights, family = gaussian())
         r2 <- 1 - fit$deviance / fit$null.deviance
       } else {

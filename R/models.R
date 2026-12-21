@@ -165,7 +165,7 @@ predict_model.xgb.Booster <- function(x, newdata, type, ...) {
   } else if (type == 'prob') {
     if (ncol(p) == 1) {
       # Binary classification
-      names(p) = '1'
+      names(p) <- '1'
       p[['0']] <- 1 - p[['1']]
     } else {
       names(p) <- as.character(seq_along(p))

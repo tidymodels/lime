@@ -13,7 +13,7 @@ get_matrix <- function(text) {
   create_dtm(it, vectorizer = hash_vectorizer())
 }
 
-dtm_train = get_matrix(train_sentences$text)
+dtm_train <- get_matrix(train_sentences$text)
 
 # Create boosting model
 xgb_model <- xgb.train(
