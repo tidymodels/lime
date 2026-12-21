@@ -51,42 +51,58 @@ export(slic)
 export(text_explanations_output)
 import(ggplot2)
 import(rlang)
-importFrom(Matrix,Matrix)
-importFrom(Matrix,colSums)
-importFrom(Matrix,sparseMatrix)
+importFrom(Matrix,
+  Matrix,
+  colSums,
+  sparseMatrix
+)
 importFrom(Rcpp,sourceCpp)
-importFrom(assertthat,assert_that)
-importFrom(assertthat,is.count)
-importFrom(assertthat,is.flag)
-importFrom(assertthat,is.number)
-importFrom(assertthat,is.string)
-importFrom(glmnet,coef.glmnet)
-importFrom(glmnet,cv.glmnet)
-importFrom(glmnet,glmnet)
+importFrom(assertthat,
+  assert_that,
+  is.count,
+  is.flag,
+  is.number,
+  is.string
+)
+importFrom(glmnet,
+  coef.glmnet,
+  cv.glmnet,
+  glmnet
+)
 importFrom(glue,glue)
 importFrom(gower,gower_dist)
-importFrom(grDevices,as.raster)
-importFrom(grDevices,rgb)
+importFrom(grDevices,
+  as.raster,
+  rgb
+)
 importFrom(lifecycle,deprecated)
 importFrom(methods,as)
-importFrom(stats,coef)
-importFrom(stats,density)
-importFrom(stats,dist)
-importFrom(stats,gaussian)
-importFrom(stats,glm.fit)
-importFrom(stats,predict)
-importFrom(stats,quantile)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(stats,setNames)
-importFrom(stats,var)
-importFrom(stringi,stri_count_words)
-importFrom(stringi,stri_replace_all_fixed)
-importFrom(stringi,stri_replace_all_regex)
-importFrom(stringi,stri_split_boundaries)
-importFrom(tools,file_ext)
-importFrom(tools,toTitleCase)
-importFrom(utils,head)
-importFrom(utils,packageVersion)
+importFrom(stats,
+  coef,
+  density,
+  dist,
+  gaussian,
+  glm.fit,
+  predict,
+  quantile,
+  rnorm,
+  runif,
+  sd,
+  setNames,
+  var
+)
+importFrom(stringi,
+  stri_count_words,
+  stri_replace_all_fixed,
+  stri_replace_all_regex,
+  stri_split_boundaries
+)
+importFrom(tools,
+  file_ext,
+  toTitleCase
+)
+importFrom(utils,
+  head,
+  packageVersion
+)
 useDynLib(lime)
