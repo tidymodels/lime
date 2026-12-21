@@ -1,5 +1,9 @@
 # lime (development version)
 
+* Errors, warnings and messages now use cli, and checks for optional packages use `rlang::check_installed()` (#198).
+
+* The "no similarity" error from `explain()` now correctly refers to `kernel_width` rather than `kernel_size`, and an invalid `feature_select` now suggests the closest valid option.
+
 * Argument checks now use rlang instead of assertthat, which is no longer a dependency. Invalid arguments to `lime()`, `explain()`, `plot_text_explanations()` and `interactive_text_explanations()` now give more informative error messages (#199).
 
 # lime 0.5.5
