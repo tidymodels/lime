@@ -13,7 +13,7 @@ plot_superpixels(
 )
 }
 \arguments{
-\item{path}{The path to the image. Must be readable by \code{\link[magick:editing]{magick::image_read()}}}
+\item{path}{The path to the image. Must be readable by \code{\link[magick:image_read]{magick::image_read()}}}
 
 \item{n_superpixels}{The number of superpixels to segment into}
 
