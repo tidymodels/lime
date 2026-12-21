@@ -7,7 +7,8 @@ Authors@R: c(
            comment = c(ORCID = "0000-0002-0679-1945")),
     person("Thomas Lin", "Pedersen", , "thomasp85@gmail.com", role = "aut",
            comment = c(ORCID = "0000-0002-5147-4711")),
-    person("Michaël", "Benesty", , "michael@benesty.fr", role = "aut")
+    person("Michaël", "Benesty", , "michael@benesty.fr", role = "aut"),
+    person("Posit Software, PBC", role = c("cph", "fnd"), comment = c(ROR = "03wc8by49"))
   )
 Maintainer: Emil Hvitfeldt <emil.hvitfeldt@posit.co>
 Description: When building complex models, it is often difficult to
