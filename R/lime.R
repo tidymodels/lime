@@ -39,9 +39,12 @@ model_permutations <- function(
   feature_method
 ) {
   if (all(weights[-1] == 0)) {
-    stop(
-      'All permutations have no similarity to the original observation. Try setting bin_continuous to TRUE and/or increase kernel_size',
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "All permutations have no similarity to the original observation.",
+        i = "Try setting {.code bin_continuous = TRUE} and/or increase {.arg kernel_width}."
+      ),
+      call = NULL
     )
   }
   if (!is.null(n_labels)) {
@@ -53,9 +56,12 @@ model_permutations <- function(
   x <- x[, colSums(is.na(x)) == 0 & apply(x, 2, var) != 0, drop = FALSE]
   res <- lapply(labels, \(label) {
     if (length(unique(y[[label]])) == 1) {
-      stop(
-        "Response is constant across permutations. Please check your model",
-        call. = FALSE
+      cli::cli_abort(
+        c(
+          "Response is constant across permutations.",
+          i = "Please check your model."
+        ),
+        call = NULL
       )
     }
 
@@ -129,7 +135,12 @@ select_features <- function(method, x, y, weights, n_features) {
   if (n_features >= ncol(x)) {
     return(seq_len(ncol(x)))
   }
-  method <- match.arg(method, feature_selection_method())
+  method <- arg_match(
+    method,
+    feature_selection_method(),
+    error_arg = "feature_select",
+    error_call = NULL
+  )
   switch(
     method,
     auto = if (n_features <= 6) {
@@ -141,8 +152,7 @@ select_features <- function(method, x, y, weights, n_features) {
     forward_selection = select_f_fs(x, y, weights, n_features),
     highest_weights = select_f_hw(x, y, weights, n_features),
     lasso_path = select_f_lp(x, y, weights, n_features),
-    tree = select_tree(x, y, weights, n_features),
-    stop("Method not implemented", call. = FALSE)
+    tree = select_tree(x, y, weights, n_features)
   )
 }
 
@@ -176,9 +186,12 @@ select_f_fs <- function(x, y, weights, n_features) {
       }
     }
     if (best == 0) {
-      stop(
-        'Failed to select features with forward selection. Please choose another feature selector',
-        call. = FALSE
+      cli::cli_abort(
+        c(
+          "Failed to select features with forward selection.",
+          i = "Please choose another feature selector."
+        ),
+        call = NULL
       )
     }
     features <- c(features, best)
@@ -214,18 +227,17 @@ select_f_hw <- function(x, y, weights, n_features) {
 select_tree <- function(x, y, weights, n_features) {
   xgb_version <- packageVersion("xgboost")
   if (xgb_version < "0.6.4.6") {
-    stop(
-      "You need to install latest xgboost (version >= \"0.6.4.6\") from Xgboost Drat repository to use tree mode for feature selection.\nMore info on http://xgboost.readthedocs.io/en/latest/R-package/xgboostPresentation.html"
+    cli::cli_abort(
+      c(
+        "You need xgboost version >= 0.6.4.6 to use tree mode for feature selection.",
+        i = "More info on {.url http://xgboost.readthedocs.io/en/latest/R-package/xgboostPresentation.html}."
+      )
     )
   }
   number_trees <- max(trunc(log2(n_features)), 2)
   if (log2(n_features) != number_trees) {
-    message(
-      "In \"tree\" mode, number of features should be a power of 2 and at least of 4 (= deepness of the binary tree of 2), setting was set to [",
-      n_features,
-      "], it has been replaced by [",
-      2^number_trees,
-      "]."
+    cli::cli_inform(
+      "In {.val tree} mode, the number of features should be a power of 2 and at least 4 (depth of the binary tree of 2). {.arg n_features} was set to {n_features} and has been replaced by {2^number_trees}."
     )
   }
   mat <- xgboost::xgb.DMatrix(x, label = y, weight = weights)

@@ -38,7 +38,7 @@ plot_features <- function(explanation, ncol = 2, cases = NULL) {
     explanation <- explanation[explanation$case %in% cases, , drop = FALSE]
   }
   if (nrow(explanation) == 0) {
-    stop("No explanations to plot", call. = FALSE)
+    cli::cli_abort("No explanations to plot.")
   }
 
   if (explanation$model_type[1] == 'regression') {

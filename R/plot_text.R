@@ -22,12 +22,10 @@
 #' plot_text_explanations(explanations)
 #'
 plot_text_explanations <- function(explanations, ...) {
-  if (!requireNamespace('htmlwidgets', quietly = TRUE)) {
-    stop('htmlwidgets is required for this functionality', call. = FALSE)
-  }
+  check_installed("htmlwidgets")
   check_data_frame(explanations)
   if (is.null(explanations$data)) {
-    abort("`explanations` must have a `data` column.")
+    cli::cli_abort("{.arg explanations} must have a {.code data} column.")
   }
   error_call <- current_env()
   original_text <- explanations$data

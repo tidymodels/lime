@@ -51,13 +51,16 @@ lime.data.frame <- function(
       } else if (inherits(f, 'Date') || inherits(f, 'POSIXt')) {
         'date_time'
       } else {
-        stop('Unknown feature type', call. = FALSE)
+        cli::cli_abort(
+          "Unknown feature type: {.cls {class(f)}}.",
+          call = NULL
+        )
       }
     }),
     names(x)
   )
   if (any(explainer$feature_type == 'constant')) {
-    warning('Data contains numeric columns with zero variance', call. = FALSE)
+    cli::cli_warn("Data contains numeric columns with zero variance.")
   }
   explainer$bin_cuts <- setNames(
     lapply(seq_along(x), \(i) {
@@ -70,10 +73,9 @@ lime.data.frame <- function(
           )
           bins <- bins[!duplicated(bins)]
           if (length(bins) < 3) {
-            warning(
-              names(x)[i],
-              ' does not contain enough variance to use quantile binning. Using standard binning instead.',
-              call. = FALSE
+            cli::cli_warn(
+              "{.field {names(x)[i]}} does not contain enough variance to use quantile binning. Using standard binning instead.",
+              call = NULL
             )
             d_range <- range(x[[i]], na.rm = TRUE)
             bins <- seq(d_range[1], d_range[2], length.out = n_bins + 1)
@@ -146,8 +148,8 @@ explain.data.frame <- function(
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
     if (!is.null(labels) || !is.null(n_labels)) {
-      warning(
-        '"labels" and "n_labels" arguments are ignored when explaining regression models'
+      cli::cli_warn(
+        "{.arg labels} and {.arg n_labels} are ignored when explaining regression models."
       )
     }
     n_labels <- 1

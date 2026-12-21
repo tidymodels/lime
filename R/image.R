@@ -70,16 +70,14 @@ explain.imagefile <- function(
   background = 'grey',
   ...
 ) {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   check_explainer(explainer, is.image_explainer, "an image explainer")
   m_type <- model_type(explainer)
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
     if (!is.null(labels) || !is.null(n_labels)) {
-      warning(
-        '"labels" and "n_labels" arguments are ignored when explaining regression models'
+      cli::cli_warn(
+        "{.arg labels} and {.arg n_labels} are ignored when explaining regression models."
       )
     }
     n_labels <- 1
@@ -216,9 +214,7 @@ is.image_explainer <- function(x) inherits(x, 'image_explainer')
 #' @keywords internal
 #' @export
 .load_image_example <- function() {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   exp <- readRDS(system.file(
     'extdata',
     'image_explanation.rds',
