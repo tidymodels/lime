@@ -1,5 +1,7 @@
 # lime (development version)
 
+* Argument checks now use rlang instead of assertthat, which is no longer a dependency. Invalid arguments to `lime()`, `explain()`, `plot_text_explanations()` and `interactive_text_explanations()` now give more informative error messages (#199).
+
 # lime 0.5.5
 
 * Made a change to allow RcppEigen to release easily. (#205)
