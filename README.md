@@ -80,16 +80,16 @@ explanation
 #> # A tibble: 10 × 13
 #>    model_type   case  label label_prob model_r2 model_intercept model_prediction
 #>    <chr>        <chr> <chr>      <dbl>    <dbl>           <dbl>            <dbl>
-#>  1 classificat… 1     seto…      1        0.681           0.126            0.933
-#>  2 classificat… 1     seto…      1        0.681           0.126            0.933
-#>  3 classificat… 2     seto…      0.998    0.703           0.124            0.941
-#>  4 classificat… 2     seto…      0.998    0.703           0.124            0.941
-#>  5 classificat… 3     seto…      1        0.678           0.130            0.931
-#>  6 classificat… 3     seto…      1        0.678           0.130            0.931
-#>  7 classificat… 4     seto…      1        0.691           0.124            0.950
-#>  8 classificat… 4     seto…      1        0.691           0.124            0.950
-#>  9 classificat… 5     seto…      1        0.679           0.130            0.937
-#> 10 classificat… 5     seto…      1        0.679           0.130            0.937
+#>  1 classificat… 1     seto…      1        0.686           0.132            0.940
+#>  2 classificat… 1     seto…      1        0.686           0.132            0.940
+#>  3 classificat… 2     seto…      0.996    0.690           0.130            0.940
+#>  4 classificat… 2     seto…      0.996    0.690           0.130            0.940
+#>  5 classificat… 3     seto…      1        0.708           0.124            0.949
+#>  6 classificat… 3     seto…      1        0.708           0.124            0.949
+#>  7 classificat… 4     seto…      1        0.687           0.129            0.943
+#>  8 classificat… 4     seto…      1        0.687           0.129            0.943
+#>  9 classificat… 5     seto…      1        0.698           0.127            0.946
+#> 10 classificat… 5     seto…      1        0.698           0.127            0.946
 #> # ℹ 6 more variables: feature <chr>, feature_value <dbl>, feature_weight <dbl>,
 #> #   feature_desc <chr>, data <list>, prediction <list>
 
