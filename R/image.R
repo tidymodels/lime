@@ -34,8 +34,8 @@ lime.imagefile <- function(x, model, preprocess = NULL, ...) {
   if (is.null(preprocess)) {
     preprocess <- function(x) x
   }
-  assert_that(is.function(preprocess))
-  assert_that(!is.null(model))
+  check_function(preprocess)
+  check_model(model)
 
   explainer <- c(as.list(environment()), list(...))
   explainer$x <- NULL
@@ -73,7 +73,7 @@ explain.imagefile <- function(
   if (!requireNamespace('magick', quietly = TRUE)) {
     stop('The magick package is required for image explanation', call. = FALSE)
   }
-  assert_that(is.image_explainer(explainer))
+  check_explainer(explainer, is.image_explainer, "an image explainer")
   m_type <- model_type(explainer)
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
@@ -85,14 +85,11 @@ explain.imagefile <- function(
     n_labels <- 1
     labels <- NULL
   }
-  assert_that(
-    is.null(labels) + is.null(n_labels) == 1,
-    msg = "You need to choose between labels and n_labels parameters."
-  )
-  assert_that(is.count(n_features))
-  assert_that(is.count(n_permutations))
-  assert_that(is.count(n_superpixels))
-  assert_that(is.count(batch_size))
+  check_labels(labels, n_labels)
+  check_count(n_features)
+  check_count(n_permutations)
+  check_count(n_superpixels)
+  check_count(batch_size)
 
   res <- lapply(x, \(ind) {
     im <- magick::image_read(ind)

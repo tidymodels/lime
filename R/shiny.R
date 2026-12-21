@@ -58,12 +58,14 @@ interactive_text_explanations <- function(
       call. = FALSE
     )
   }
-  assert_that(is.list(explainer))
-  assert_that(is.string(window_title))
-  assert_that(is.string(title))
-  assert_that(is.string(place_holder))
-  assert_that(is.count(minimum_lentgh))
-  assert_that(is.count(max_feature_to_select))
+  if (!is.list(explainer)) {
+    stop_input_type(explainer, "a list")
+  }
+  check_string(window_title)
+  check_string(title)
+  check_string(place_holder)
+  check_count(minimum_lentgh)
+  check_count(max_feature_to_select)
 
   shared_states <- list()
 
