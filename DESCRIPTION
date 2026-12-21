@@ -24,7 +24,8 @@ URL: https://lime.data-imaginist.com, https://github.com/tidymodels/lime,
 BugReports: https://github.com/tidymodels/lime/issues
 Depends: 
     R (>= 4.1)
-Imports: 
+Imports:
+    cli,
     ggplot2,
     glmnet,
     glue,
