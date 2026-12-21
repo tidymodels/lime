@@ -29,7 +29,7 @@ plot_text_explanations <- function(explanations, ...) {
   assert_that(!is.null(explanations$data))
   original_text <- explanations$data
 
-  text_highlighted_raw <- lapply(unique(explanations$case), function(id) {
+  text_highlighted_raw <- lapply(unique(explanations$case), \(id) {
     current_case_df <- explanations[explanations$case == id, ]
     original_text <- unique(current_case_df[["data"]])
     predicted_label <- unique(current_case_df[["label"]])

@@ -68,7 +68,7 @@ plot_image_explanation <- function(
   im <- magick::image_read(explanation$data[[1]])
   raster <- do.call(
     'rbind',
-    lapply(split(explanation, explanation$label), function(exp) {
+    lapply(split(explanation, explanation$label), \(exp) {
       pos <- exp[exp$feature_weight > threshold, , drop = FALSE]
       im_hl <- hightlight_segments(
         im,
