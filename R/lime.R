@@ -51,7 +51,7 @@ model_permutations <- function(
     )[seq_len(n_labels)]]
   }
   x <- x[, colSums(is.na(x)) == 0 & apply(x, 2, var) != 0, drop = FALSE]
-  res <- lapply(labels, function(label) {
+  res <- lapply(labels, \(label) {
     if (length(unique(y[[label]])) == 1) {
       stop(
         "Response is constant across permutations. Please check your model",
@@ -256,7 +256,7 @@ select_f_lp <- function(x, y, weights, n_features) {
     alpha = 1,
     nlambda = 300
   )
-  has_value <- apply(coef(fit)[-1, ], 2, function(x) x != 0)
+  has_value <- apply(coef(fit)[-1, ], 2, \(x) x != 0)
   f_count <- apply(has_value, 2, sum)
   # In case that no model with correct n_feature size was found return features <= n_features
   row <- rev(which(f_count <= n_features))[1]

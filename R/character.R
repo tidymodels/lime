@@ -144,7 +144,7 @@ explain.character <- function(
     msg = "Incorrect number of predictions"
   )
 
-  res <- lapply(seq_along(case_ind), function(ind) {
+  res <- lapply(seq_along(case_ind), \(ind) {
     i <- case_ind[[ind]]
     res <- model_permutations(
       case_perm$tabular[i, ],

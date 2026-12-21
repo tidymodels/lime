@@ -15,7 +15,7 @@
 #'
 #' # create a function that prepare images for the model
 #' img_preprocess <- function(x) {
-#'   arrays <- lapply(x, function(path) {
+#'   arrays <- lapply(x, \(path) {
 #'     img <- image_load(path, target_size = c(224,224))
 #'     x <- image_to_array(img)
 #'     x <- array_reshape(x, c(1, dim(x)))
@@ -94,7 +94,7 @@ explain.imagefile <- function(
   assert_that(is.count(n_superpixels))
   assert_that(is.count(batch_size))
 
-  res <- lapply(x, function(ind) {
+  res <- lapply(x, \(ind) {
     im <- magick::image_read(ind)
     im_lab <- magick::image_convert(im, colorspace = 'LAB')
     super_pixels <- slic(
@@ -125,10 +125,10 @@ explain.imagefile <- function(
     batches <- split(seq_along(batches), batches)
     case_res <- do.call(
       rbind,
-      lapply(batches, function(b) {
+      lapply(batches, \(b) {
         perm_files <- vapply(
           b,
-          function(i) {
+          \(i) {
             tmp <- tempfile()
             im_perm <- im_raw
             im_perm[4, , ][super_pixels %in% which(perms[i, ])] <- as.raw(0)
@@ -165,7 +165,7 @@ explain.imagefile <- function(
       n_features,
       feature_select
     )
-    res$feature_value <- lapply(as.integer(res$feature), function(i) {
+    res$feature_value <- lapply(as.integer(res$feature), \(i) {
       which(super_pixels == i)
     })
     res$feature_desc <- describe_superpixel(
@@ -240,7 +240,7 @@ is.image_explainer <- function(x) inherits(x, 'image_explainer')
 describe_superpixel <- function(i, superpixels) {
   vapply(
     i,
-    function(ii) {
+    \(ii) {
       which_sp <- superpixels == ii
       rows <- range(which(apply(which_sp, 1, any)))
       cols <- range(which(apply(which_sp, 2, any)))
@@ -262,7 +262,7 @@ format.bitmap_list <- function(x, ...) {
 format.superpixel_list <- function(x, ...) {
   vapply(
     x,
-    function(el) {
+    \(el) {
       paste0(length(el), 'px superpixel')
     },
     character(1)

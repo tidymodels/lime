@@ -37,7 +37,7 @@ lime.data.frame <- function(
   explainer <- c(as.list(environment()), list(...))
   explainer$x <- NULL
   explainer$feature_type <- setNames(
-    sapply(x, function(f) {
+    sapply(x, \(f) {
       if (is.integer(f)) {
         if (length(unique(f)) == 1) 'constant' else 'integer'
       } else if (is.numeric(f)) {
@@ -60,7 +60,7 @@ lime.data.frame <- function(
     warning('Data contains numeric columns with zero variance', call. = FALSE)
   }
   explainer$bin_cuts <- setNames(
-    lapply(seq_along(x), function(i) {
+    lapply(seq_along(x), \(i) {
       if (explainer$feature_type[i] %in% c('numeric', 'integer')) {
         if (quantile_bins) {
           bins <- quantile(
@@ -88,7 +88,7 @@ lime.data.frame <- function(
     names(x)
   )
   explainer$feature_distribution <- setNames(
-    lapply(seq_along(x), function(i) {
+    lapply(seq_along(x), \(i) {
       switch(
         explainer$feature_type[i],
         integer = ,
@@ -184,7 +184,7 @@ explain.data.frame <- function(
     seq_len(nrow(case_perm)),
     rep(seq_len(nrow(x)), each = n_permutations)
   )
-  res <- lapply(seq_along(case_ind), function(ind) {
+  res <- lapply(seq_along(case_ind), \(ind) {
     i <- case_ind[[ind]]
     if (dist_fun == 'gower') {
       sim <- 1 -
@@ -269,7 +269,7 @@ is.data_frame_explainer <- function(x) inherits(x, 'data_frame_explainer')
 numerify <- function(x, type, bin_continuous, bin_cuts) {
   setNames(
     as.data.frame(
-      lapply(seq_along(x), function(i) {
+      lapply(seq_along(x), \(i) {
         if (type[i] %in% c('character', 'factor', 'logical')) {
           as.numeric(x[[i]] == x[[i]][1])
         } else if (type[i] == 'date_time' || type[i] == 'constant') {
@@ -295,7 +295,7 @@ numerify <- function(x, type, bin_continuous, bin_cuts) {
 feature_scale <- function(x, distribution, type, bin_continuous) {
   setNames(
     as.data.frame(
-      lapply(seq_along(x), function(i) {
+      lapply(seq_along(x), \(i) {
         if (type[i] == 'numeric' && !bin_continuous) {
           scale(x[, i], distribution[[i]]['mean'], distribution[[i]]['sd'])
         } else {
@@ -308,7 +308,7 @@ feature_scale <- function(x, distribution, type, bin_continuous) {
   )
 }
 describe_feature <- function(feature, case, type, bin_continuous, bin_cuts) {
-  sapply(feature, function(f) {
+  sapply(feature, \(f) {
     if (type[[f]] == 'logical') {
       paste0(f, ' is ', tolower(as.character(case[[f]])))
     } else if (type[[f]] %in% c('character', 'factor')) {

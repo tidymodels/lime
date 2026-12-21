@@ -13,7 +13,7 @@ permute_cases.data.frame <- function(
 ) {
   nrows <- nrow(cases) * n_permutations
   perm <- as.data.frame(
-    lapply(seq_along(cases), function(i) {
+    lapply(seq_along(cases), \(i) {
       perms <- if (
         is.numeric(cases[[i]]) &&
           identical(is.na(feature_distribution[[i]]), TRUE)
@@ -126,9 +126,9 @@ permute_cases.character <- function(
 
   tokens_for_external_model <- names(tokens)
 
-  documents_tokens <- lapply(documents_tokens, function(x) which(tokens %in% x))
+  documents_tokens <- lapply(documents_tokens, \(x) which(tokens %in% x))
 
-  word_selections <- lapply(documents_tokens, function(x) {
+  word_selections <- lapply(documents_tokens, \(x) {
     get_index_permutations(x, n_permutations)
   })
 
@@ -146,7 +146,7 @@ permute_cases.character <- function(
 
   permutation_candidates <- sapply(
     word_selections_flatten,
-    function(x) paste(tokens_for_external_model[x], collapse = " "),
+    \(x) paste(tokens_for_external_model[x], collapse = " "),
     USE.NAMES = FALSE
   )
 

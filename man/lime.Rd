@@ -127,7 +127,7 @@ model <- application_vgg16(
 
 # create a function that prepare images for the model
 img_preprocess <- function(x) {
-  arrays <- lapply(x, function(path) {
+  arrays <- lapply(x, \\(path) {
     img <- image_load(path, target_size = c(224,224))
     x <- image_to_array(img)
     x <- array_reshape(x, c(1, dim(x)))
