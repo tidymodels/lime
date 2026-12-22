@@ -88,7 +88,7 @@ as_classifier <- function(x, labels = NULL) {
 #' @rdname as_classifier
 #' @export
 as_regressor <- function(x) {
-  class(x) <- 'lime_regressor'
+  class(x) <- c('lime_regressor', class(x))
   x
 }
 set_labels <- function(res, model) {

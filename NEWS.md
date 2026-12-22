@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `as_regressor()` now keeps the original class of the model, like `as_classifier()` does, so wrapped models can be used with their `predict()` method.
+
 * `predict_model()` for parsnip models now returns a `Response` column when `type = "raw"`, like the other methods, and predicts classes for classification models (#211).
 
 * Removed the unused glue dependency.
