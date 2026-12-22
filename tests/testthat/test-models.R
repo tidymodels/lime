@@ -222,7 +222,10 @@ test_that("mlr classification models are supported", {
   expect_named(prob, species)
   expect_shape(prob, nrow = 3)
 
-  expect_snapshot(predict_model(model, x_iris[1:3, ], type = "other"), error = TRUE)
+  expect_snapshot(
+    predict_model(model, x_iris[1:3, ], type = "other"),
+    error = TRUE
+  )
 })
 
 test_that("mlr regression models are supported", {
