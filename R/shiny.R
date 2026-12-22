@@ -109,7 +109,7 @@ interactive_text_explanations <- function(
   )
 
   # Define server logic for slider examples ----
-  server <- function(input, output) {
+  server <- function(input, output, session) {
     output$text_explanations_plot <- render_text_explanations({
       shiny::validate(
         shiny::need(
