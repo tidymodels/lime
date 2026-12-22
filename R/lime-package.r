@@ -29,7 +29,6 @@
 #' @importFrom gower gower_dist
 #' @importFrom grDevices as.raster
 #' @importFrom grDevices rgb
-#' @importFrom lifecycle deprecated
 #' @importFrom Matrix Matrix
 #' @importFrom Matrix sparseMatrix
 #' @importFrom methods as

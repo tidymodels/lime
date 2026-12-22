@@ -67,7 +67,6 @@ importFrom(grDevices,
   as.raster,
   rgb
 )
-importFrom(lifecycle,deprecated)
 importFrom(methods,as)
 importFrom(stats,
   coef,
