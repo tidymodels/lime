@@ -120,10 +120,11 @@ predict_model.default <- function(x, newdata, type, ...) {
 }
 #' @export
 predict_model.model_fit <- function(x, newdata, type, ...) {
+  parsnip_type <- type
   if (type == 'raw') {
-    type <- 'numeric'
+    parsnip_type <- if (x$spec$mode == 'classification') 'class' else 'numeric'
   }
-  p <- predict(x, new_data = newdata, type = type, ...)
+  p <- predict(x, new_data = newdata, type = parsnip_type, ...)
   if (type == 'raw') {
     p <- data.frame(Response = p[[1]], stringsAsFactors = FALSE)
   } else if (type == 'prob') {

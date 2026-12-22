@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `predict_model()` for parsnip models now returns a `Response` column when `type = "raw"`, like the other methods, and predicts classes for classification models (#211).
+
 * Removed the unused glue dependency.
 
 * Errors, warnings and messages now use cli, and checks for optional packages use `rlang::check_installed()` (#198).

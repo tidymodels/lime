@@ -57,7 +57,7 @@ Suggests:
     sessioninfo,
     shiny,
     shinythemes,
-    testthat (>= 3.0.0),
+    testthat (>= 3.3.0),
     text2vec,
     vdiffr,
     xgboost
