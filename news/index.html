@@ -70,7 +70,8 @@
 
     <div class="section level2">
 <h2 class="page-header" data-toc-text="development version" id="lime-development-version">lime (development version)<a class="anchor" aria-label="anchor" href="#lime-development-version"></a></h2>
-<ul><li><p>Errors, warnings and messages now use cli, and checks for optional packages use <code><a href="https://rlang.r-lib.org/reference/is_installed.html" class="external-link">rlang::check_installed()</a></code> (<a href="https://github.com/tidymodels/lime/issues/198" class="external-link">#198</a>).</p></li>
+<ul><li><p>Removed the unused glue dependency.</p></li>
+<li><p>Errors, warnings and messages now use cli, and checks for optional packages use <code><a href="https://rlang.r-lib.org/reference/is_installed.html" class="external-link">rlang::check_installed()</a></code> (<a href="https://github.com/tidymodels/lime/issues/198" class="external-link">#198</a>).</p></li>
 <li><p>The “no similarity” error from <code><a href="../reference/explain.html">explain()</a></code> now correctly refers to <code>kernel_width</code> rather than <code>kernel_size</code>, and an invalid <code>feature_select</code> now suggests the closest valid option.</p></li>
 <li><p>Argument checks now use rlang instead of assertthat, which is no longer a dependency. Invalid arguments to <code><a href="../reference/lime.html">lime()</a></code>, <code><a href="../reference/explain.html">explain()</a></code>, <code><a href="../reference/text_explanations.html">plot_text_explanations()</a></code> and <code><a href="../reference/interactive_text_explanations.html">interactive_text_explanations()</a></code> now give more informative error messages (<a href="https://github.com/tidymodels/lime/issues/199" class="external-link">#199</a>).</p></li>
 </ul></div>
