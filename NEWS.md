@@ -1,5 +1,7 @@
 # lime (development version)
 
+* The plotting functions no longer use ggplot2 features that are deprecated (`aes_()` and `size` in `element_rect()`), and ggplot2 3.4.0 or later is now required (#212). `plot_explanations()` no longer warns about a missing `label` column for regression explanations.
+
 * `as_regressor()` now keeps the original class of the model, like `as_classifier()` does, so wrapped models can be used with their `predict()` method.
 
 * `predict_model()` for parsnip models now returns a `Response` column when `type = "raw"`, like the other methods, and predicts classes for classification models (#211).
