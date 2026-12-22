@@ -32,13 +32,13 @@ Imports:
     glmnet,
     gower,
     grDevices,
-    lifecycle,
     Matrix,
     methods,
     Rcpp,
     rlang (>= 1.1.0),
     stats,
     stringi,
+    tibble,
     tools
 Suggests: 
     covr,

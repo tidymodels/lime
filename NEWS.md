@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `explain()` now returns real tibbles, and tibble is a dependency. The unused lifecycle dependency was removed.
+
 * Removed the unused glue dependency.
 
 * Errors, warnings and messages now use cli, and checks for optional packages use `rlang::check_installed()` (#198).
