@@ -94,7 +94,7 @@ plot_features <- function(explanation, ncol = 2, cases = NULL) {
       )
   }
   p +
-    geom_col(aes_(~description, ~feature_weight, fill = ~type)) +
+    geom_col(aes(.data$description, .data$feature_weight, fill = .data$type)) +
     coord_flip() +
     scale_fill_manual(values = c('steelblue', 'firebrick'), drop = FALSE) +
     scale_x_discrete(labels = function(lab) {
@@ -147,8 +147,8 @@ plot_explanations <- function(explanation, ...) {
       explanation$feature_value
     )]))
   )
-  p <- ggplot(explanation, aes_(~case, ~feature_desc)) +
-    geom_tile(aes_(fill = ~feature_weight)) +
+  p <- ggplot(explanation, aes(.data$case, .data$feature_desc)) +
+    geom_tile(aes(fill = .data$feature_weight)) +
     scale_x_discrete('Case', expand = c(0, 0)) +
     scale_y_discrete('Feature', expand = c(0, 0)) +
     scale_fill_gradient2(
@@ -159,12 +159,12 @@ plot_explanations <- function(explanation, ...) {
     ) +
     theme_lime() +
     theme(
-      panel.border = element_rect(fill = NA, colour = 'grey60', size = 1),
+      panel.border = element_rect(fill = NA, colour = 'grey60', linewidth = 1),
       panel.grid = element_blank(),
       legend.position = 'right',
       axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)
     )
-  if (is.null(explanation$label)) {
+  if (!'label' %in% names(explanation)) {
     p
   } else {
     p + facet_wrap(~label, ...)

@@ -113,7 +113,7 @@ plot_image_explanation <- function(
   raster$type <- factor(raster$type, levels = c('Supports', 'Contradicts'))
 
   p <- ggplot(raster) +
-    geom_raster(aes_(~x, ~y, fill = ~colour)) +
+    geom_raster(aes(.data$x, .data$y, fill = .data$colour)) +
     coord_fixed(expand = FALSE) +
     scale_y_reverse() +
     scale_fill_identity() +
@@ -216,7 +216,7 @@ plot_superpixels <- function(
   raster <- tidy_raster(magick::image_composite(im, magick::image_read(lines)))
 
   ggplot(raster) +
-    geom_raster(aes_(~x, ~y, fill = ~colour)) +
+    geom_raster(aes(.data$x, .data$y, fill = .data$colour)) +
     coord_fixed(expand = FALSE) +
     scale_y_reverse() +
     scale_fill_identity() +
