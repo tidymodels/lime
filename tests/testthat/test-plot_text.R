@@ -25,7 +25,7 @@ test_that("plot_text_explanations() highlights the explained words", {
   html <- plot_text_explanations(explanation)$x$html
 
   # Every case is a paragraph, and every explained word is highlighted
-  expect_equal(lengths(regmatches(html, gregexpr("<p>", html))), 5)
+  expect_identical(lengths(regmatches(html, gregexpr("<p>", html))), 5L)
   expect_match(html, "<span class='positive_5'>we</span> validate them")
   expect_match(html, "<span class='negative_1'>in</span> section")
 })

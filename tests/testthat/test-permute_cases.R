@@ -15,15 +15,13 @@ test_that("properties of permutations are as expected", {
   expect_equal(permutations[[1]], original_document)
 
   # No permutation is larger than the original document
-  expect_true(all(lengths(permutations) <= length(original_document)))
+  expect_all_true(lengths(permutations) <= length(original_document))
 
   # Permutations doesn't contain duplicates
-  expect_true(all(unlist(lapply(permutations, function(x) {
-    all(!duplicated(x))
-  }))))
+  expect_all_false(unlist(lapply(permutations, anyDuplicated)) > 0)
 
   # There is no empty permutation
-  expect_true(sum(lengths(permutations) == 0) == 0)
+  expect_identical(sum(lengths(permutations) == 0), 0L)
 })
 
 test_that("Cosine computation is correct", {
@@ -45,9 +43,9 @@ test_that("there is no empty generated text", {
   )
 
   # There is no empty permutation
-  expect_true(all(
+  expect_all_true(
     sapply(generated_documents$permutations, nchar, USE.NAMES = FALSE) > 0
-  ))
+  )
 })
 
 permute_data <- function(cases, ...) {
@@ -99,8 +97,8 @@ test_that("continuous features are permuted within the observed range", {
   cases <- iris[, 1:4]
 
   binned <- permute_data(cases)
-  expect_true(all(binned$Sepal.Length >= min(cases$Sepal.Length)))
-  expect_true(all(binned$Sepal.Length <= max(cases$Sepal.Length)))
+  expect_gte(min(binned$Sepal.Length), min(cases$Sepal.Length))
+  expect_lte(max(binned$Sepal.Length), max(cases$Sepal.Length))
 
   normal <- permute_data(cases, bin_continuous = FALSE, use_density = FALSE)
   expect_equal(
@@ -133,5 +131,8 @@ test_that("constant columns are repeated rather than permuted", {
 
 test_that("Default tokenizer works for multiple documents", {
   r <- default_tokenize(c("    this is a test.", "this is another       test."))
-  expect_equal(r, c("this", "is", "a", "test", "this", "is", "another", "test"))
+  expect_identical(
+    r,
+    c("this", "is", "a", "test", "this", "is", "another", "test")
+  )
 })

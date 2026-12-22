@@ -21,7 +21,7 @@ test_that("lime.character() builds an explainer", {
   expect_identical(explainer$model, model)
   expect_identical(explainer$preprocess, text_features)
   expect_identical(explainer$tokenization, default_tokenize)
-  expect_false(explainer$keep_word_position)
+  expect_identical(explainer$keep_word_position, FALSE)
   expect_identical(model_type(explainer), "classification")
 })
 
@@ -217,10 +217,10 @@ test_that(".load_text_example() loads an explanation", {
   explanation <- .load_text_example()
 
   expect_s3_class(explanation, "data.frame")
-  expect_true(all(
-    c("case", "label", "label_prob", "feature", "feature_weight", "data") %in%
-      names(explanation)
-  ))
+  expect_in(
+    c("case", "label", "label_prob", "feature", "feature_weight", "data"),
+    names(explanation)
+  )
 })
 
 skip_if_not_installed("xgboost")
@@ -259,9 +259,9 @@ test_that("single sentence explanation", {
   explainer <- lime(x = to_explain, model = xgb_model, preprocess = get_matrix)
   explanation <- explain(to_explain, explainer, n_labels = 1, n_features = 2)
   expect_length(explanation, 13)
-  expect_equal(nrow(explanation), 2)
+  expect_shape(explanation, nrow = 2)
   expect_type(explanation, "list")
-  expect_true("our" %in% explanation$feature)
+  expect_in("our", explanation$feature)
   expect_gt(sum(explanation[explanation$feature == "our", "feature_weight"]), 0)
 })
 
@@ -273,11 +273,11 @@ test_that("multiple sentences, multiple explanations", {
   explainer <- lime(sentences, xgb_model, get_matrix)
   explanation <- explain(sentences, explainer, n_labels = 1, n_features = 2)
   expect_gte(sum(tolower(explanation$feature) == "we"), 3)
-  expect_true("our" %in% explanation$feature)
-  expect_equal(nrow(explanation), 5 * 2)
-  expect_true(all(
-    explanation[explanation$feature == "our", "feature_weight"] > 0
-  ))
+  expect_in("our", explanation$feature)
+  expect_shape(explanation, nrow = 5 * 2)
+  expect_all_true(
+    explanation$feature_weight[explanation$feature == "our"] > 0
+  )
   expect_gt(sum(explanation[explanation$feature == "we", "feature_weight"]), 0)
 })
 
@@ -294,8 +294,8 @@ test_that("multiple sentences, single explanation", {
     n_features = 5,
     single_explanation = TRUE
   )
-  expect_true(all(
-    explanation[explanation$feature == "Section", "feature_weight"] > 0
-  ))
+  expect_all_true(
+    explanation$feature_weight[explanation$feature == "Section"] > 0
+  )
   expect_gt(sum(explanation[explanation$feature == "we", "feature_weight"]), 0)
 })

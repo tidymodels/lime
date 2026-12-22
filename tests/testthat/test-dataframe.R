@@ -19,7 +19,7 @@ test_that("lime explanation only produces one entry per case and feature", {
     n_features = 1,
     feature_select = 'forward_selection'
   )
-  expect_equal(nrow(explanations), 1)
+  expect_shape(explanations, nrow = 1)
 })
 
 mixed_data <- function(n = 200) {
@@ -57,7 +57,7 @@ test_that("lime.data.frame() detects the type of each feature", {
   data$constant_int <- 1L
   model <- as_regressor(structure(list(), class = "unused"))
 
-  expect_warning(explainer <- lime(data, model), "zero variance")
+  expect_snapshot(explainer <- lime(data, model))
 
   expect_identical(
     explainer$feature_type,
@@ -167,7 +167,7 @@ test_that("lime.data.frame() ignores missing values in numeric features", {
   explainer <- lime(data, model, preprocess = mixed_preprocess)
 
   expect_identical(explainer$feature_type[["num"]], "numeric")
-  expect_false(anyNA(explainer$bin_cuts$num))
+  expect_identical(anyNA(explainer$bin_cuts$num), FALSE)
 
   explanation <- explain(
     data[1:2, ],

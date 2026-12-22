@@ -62,7 +62,7 @@ test_that("the app refuses text that is too short", {
       number_features_to_explain = 2
     )
 
-    expect_error(output$text_explanations_plot, "Too short")
+    expect_snapshot(output$text_explanations_plot, error = TRUE)
   })
 })
 

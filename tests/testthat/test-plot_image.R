@@ -134,7 +134,10 @@ test_that("plot_image_explanation() checks the display", {
   skip_if_not_installed("magick")
   explanation <- .load_image_example()
 
-  expect_error(plot_image_explanation(explanation, display = "nope"))
+  expect_snapshot(
+    plot_image_explanation(explanation, display = "nope"),
+    error = TRUE
+  )
 })
 
 test_that("plot_image_explanation() works on a new explanation", {

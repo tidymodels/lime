@@ -16,3 +16,11 @@
       Error in `interactive_text_explanations()`:
       ! `minimum_lentgh` must be a whole number larger than or equal to 1, not the number 0.
 
+# the app refuses text that is too short
+
+    Code
+      output$text_explanations_plot
+    Condition
+      Error:
+      ! Too short
+

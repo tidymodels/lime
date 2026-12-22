@@ -43,7 +43,7 @@ test_that("H2OBinomialClassification: lime explanation only produces one entry p
     n_features = 1,
     kernel_width = 0.5
   )
-  expect_equal(nrow(explanation), 1)
+  expect_shape(explanation, nrow = 1)
 })
 
 
@@ -83,7 +83,7 @@ test_that("H2OMultinomialClassification: lime explanation only produces one entr
     n_features = 1,
     kernel_width = 0.5
   )
-  expect_equal(nrow(explanation), 1)
+  expect_shape(explanation, nrow = 1)
 })
 
 test_that("H2ORegression: lime explanation only produces one entry per case and feature", {
@@ -118,5 +118,5 @@ test_that("H2ORegression: lime explanation only produces one entry per case and 
     n_features = 1,
     kernel_width = 0.5
   )
-  expect_equal(nrow(explanation), 1)
+  expect_shape(explanation, nrow = 1)
 })

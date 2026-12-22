@@ -1,3 +1,11 @@
+# lime.data.frame() detects the type of each feature
+
+    Code
+      explainer <- lime(data, model)
+    Condition
+      Warning:
+      Data contains numeric columns with zero variance.
+
 # lime.data.frame() checks its arguments
 
     Code
