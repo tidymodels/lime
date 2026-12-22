@@ -49,15 +49,7 @@ interactive_text_explanations <- function(
   minimum_lentgh_error = "Text provided is too short to be explained (>= 3).",
   max_feature_to_select = 20
 ) {
-  if (
-    !requireNamespace('shiny', quietly = TRUE) ||
-      !requireNamespace('shinythemes', quietly = TRUE)
-  ) {
-    stop(
-      'shiny and shinythemes are required for this functionality',
-      call. = FALSE
-    )
-  }
+  check_installed(c("shiny", "shinythemes"))
   if (!is.list(explainer)) {
     stop_input_type(explainer, "a list")
   }
@@ -158,9 +150,7 @@ text_explanations_output <- function(
   width = "100%",
   height = "400px"
 ) {
-  if (!requireNamespace('htmlwidgets', quietly = TRUE)) {
-    stop('htmlwidgets is required for this functionality', call. = FALSE)
-  }
+  check_installed("htmlwidgets")
   htmlwidgets::shinyWidgetOutput(
     outputId,
     "plot_text_explanations",
@@ -185,9 +175,7 @@ render_text_explanations <- function(
   env = parent.frame(),
   quoted = FALSE
 ) {
-  if (!requireNamespace('htmlwidgets', quietly = TRUE)) {
-    stop('htmlwidgets is required for this functionality', call. = FALSE)
-  }
+  check_installed("htmlwidgets")
   if (!quoted) {
     expr <- substitute(expr)
   } # force quoted

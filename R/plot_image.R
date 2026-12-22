@@ -51,9 +51,7 @@ plot_image_explanation <- function(
   outline_col = c('blue', 'red'),
   block_col = 'grey'
 ) {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   display <- match.arg(display, c('outline', 'block'))
   explanation <- explanation[
     explanation$case == unique(explanation$case)[1],
@@ -187,9 +185,7 @@ plot_superpixels <- function(
   n_iter = 10,
   colour = 'black'
 ) {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   im <- magick::image_read(path)
   im_lab <- magick::image_convert(im, colorspace = 'LAB')
   super_pixels <- slic(
@@ -235,9 +231,7 @@ hightlight_segments <- function(
   outline_col,
   block_col
 ) {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   area <- matrix(
     as.raw(0),
     ncol = magick::image_info(im)$width,
@@ -278,9 +272,7 @@ hightlight_segments <- function(
 }
 
 tidy_raster <- function(im) {
-  if (!requireNamespace('magick', quietly = TRUE)) {
-    stop('The magick package is required for image explanation', call. = FALSE)
-  }
+  check_installed("magick", reason = "for image explanations.")
   raster <- as.raster(im)
   data.frame(
     x = rep(seq_len(ncol(raster)), nrow(raster)),

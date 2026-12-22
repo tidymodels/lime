@@ -86,8 +86,8 @@ explain.character <- function(
   o_type <- output_type(explainer)
   if (m_type == 'regression') {
     if (!is.null(labels) || !is.null(n_labels)) {
-      warning(
-        '"labels" and "n_labels" arguments are ignored when explaining regression models'
+      cli::cli_warn(
+        "{.arg labels} and {.arg n_labels} are ignored when explaining regression models."
       )
     }
     n_labels <- 1
@@ -106,7 +106,7 @@ explain.character <- function(
       explainer$keep_word_position
     )
     if (length(case_perm$permutations) != n_permutations) {
-      abort("Incorrect number of permutations.")
+      cli::cli_abort("Incorrect number of permutations.")
     }
     case_ind <- list(seq_along(case_perm$permutations))
   } else {
@@ -117,7 +117,7 @@ explain.character <- function(
       explainer$keep_word_position
     )
     if (length(case_perm$permutations) != n_permutations * length(x)) {
-      abort("Incorrect number of permutations.")
+      cli::cli_abort("Incorrect number of permutations.")
     }
     case_ind <- local({
       case_range <- seq_along(x)
@@ -134,10 +134,10 @@ explain.character <- function(
   )
   case_res <- set_labels(case_res, explainer$model)
   if (anyNA(case_res)) {
-    abort("Predictions contain some `NA`s.")
+    cli::cli_abort("Predictions contain some {.code NA}s.")
   }
   if (nrow(case_res) != length(case_perm$permutations)) {
-    abort("Incorrect number of predictions.")
+    cli::cli_abort("Incorrect number of predictions.")
   }
 
   res <- lapply(seq_along(case_ind), \(ind) {
