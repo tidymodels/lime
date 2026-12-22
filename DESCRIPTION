@@ -40,7 +40,8 @@ Imports:
     stats,
     stringi,
     tools
-Suggests: 
+Suggests:
+    caret,
     covr,
     h2o,
     htmlwidgets,
@@ -49,13 +50,16 @@ Suggests:
     magick,
     MASS,
     mlr,
+    parsnip,
     ranger,
+    rpart,
     rmarkdown,
     sessioninfo,
     shiny,
     shinythemes,
     testthat (>= 3.0.0),
     text2vec,
+    vdiffr,
     xgboost
 LinkingTo: 
     Rcpp,
