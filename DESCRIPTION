@@ -59,7 +59,6 @@ Suggests:
     shinythemes,
     testthat (>= 3.3.0),
     text2vec,
-    vdiffr,
     xgboost
 LinkingTo: 
     Rcpp,
