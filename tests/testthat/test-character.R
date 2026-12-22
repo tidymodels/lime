@@ -1,3 +1,12 @@
+test_that("lime.character() checks its arguments", {
+  expect_snapshot(error = TRUE, {
+    lime("text", model = NULL)
+    lime("text", model = 1, preprocess = 1)
+    lime("text", model = 1, tokenization = "a")
+    lime("text", model = 1, keep_word_position = NA)
+  })
+})
+
 skip_if_not_installed("xgboost")
 skip_if_not_installed("text2vec")
 
