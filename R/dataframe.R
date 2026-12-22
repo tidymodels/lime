@@ -261,7 +261,7 @@ explain.data.frame <- function(
     res$label_prob <- NULL
     res$prediction <- unlist(res$prediction)
   }
-  as_tibble(res)
+  tibble::as_tibble(res)
 }
 is.data_frame_explainer <- function(x) inherits(x, 'data_frame_explainer')
 

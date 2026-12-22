@@ -201,7 +201,7 @@ explain.imagefile <- function(
     res$label_prob <- NULL
     res$prediction <- unlist(res$prediction)
   }
-  as_tibble(res)
+  tibble::as_tibble(res)
 }
 is.image_explainer <- function(x) inherits(x, 'image_explainer')
 

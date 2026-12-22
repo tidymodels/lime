@@ -184,7 +184,7 @@ explain.character <- function(
     res$label_prob <- NULL
     res$prediction <- unlist(res$prediction)
   }
-  as_tibble(res)
+  tibble::as_tibble(res)
 }
 is.text_explainer <- function(x) inherits(x, 'text_explainer')
 #' Default function to tokenize
