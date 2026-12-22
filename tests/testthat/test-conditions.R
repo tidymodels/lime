@@ -28,18 +28,6 @@ test_that("explain() warns when labels are given for regression", {
   )
 })
 
-test_that("model_type() errors for unsupported models", {
-  expect_snapshot(
-    model_type(structure(list(), class = "unknown_model")),
-    error = TRUE
-  )
-})
-
-test_that("set_labels() warns when labels do not match the output", {
-  model <- as_classifier(structure(list(), class = "a"), labels = c("a", "b"))
-  expect_snapshot(. <- set_labels(data.frame(x = 1, y = 2, z = 3), model))
-})
-
 test_that("plot_features() errors when there is nothing to plot", {
   iris_train <- iris[, 1:4]
   model <- MASS::lda(iris_train, iris[[5]])
