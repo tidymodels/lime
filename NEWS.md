@@ -1,5 +1,7 @@
 # lime (development version)
 
+* Removed the unused glue dependency.
+
 * Errors, warnings and messages now use cli, and checks for optional packages use `rlang::check_installed()` (#198).
 
 * The "no similarity" error from `explain()` now correctly refers to `kernel_width` rather than `kernel_size`, and an invalid `feature_select` now suggests the closest valid option.
