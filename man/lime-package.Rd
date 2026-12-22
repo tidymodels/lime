@@ -49,5 +49,10 @@ Authors:
   \item Michaël Benesty \email{michael@benesty.fr}
 }
 
+Other contributors:
+\itemize{
+  \item Posit Software, PBC (\href{https://ror.org/03wc8by49}{ROR}) [copyright holder, funder]
+}
+
 }
 \keyword{internal}

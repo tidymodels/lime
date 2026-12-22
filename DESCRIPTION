@@ -30,7 +30,6 @@ Imports:
     cli,
     ggplot2,
     glmnet,
-    glue,
     gower,
     grDevices,
     lifecycle,
