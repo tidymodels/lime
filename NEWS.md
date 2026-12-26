@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `explain()` now gives an informative error when the model returns missing predictions for a data frame, as it already did for text (#222).
+
 * `explain()` now returns real tibbles, and tibble is a dependency. The unused lifecycle dependency was removed.
 
 * Removed the unused glue dependency.

@@ -179,6 +179,12 @@ explain.data.frame <- function(
     ...
   )
   case_res <- set_labels(case_res, explainer$model)
+  if (anyNA(case_res)) {
+    cli::cli_abort(c(
+      "Predictions contain some {.code NA}s.",
+      i = "This can happen when {.arg x} has missing values that the model does not handle."
+    ))
+  }
   case_ind <- split(
     seq_len(nrow(case_perm)),
     rep(seq_len(nrow(x)), each = n_permutations)
