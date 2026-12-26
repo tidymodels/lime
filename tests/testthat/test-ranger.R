@@ -6,7 +6,10 @@ test_that("ranger classifiers return one predicted class per row", {
 
   for (probability in c(FALSE, TRUE)) {
     model <- ranger::ranger(
-      Species ~ ., data = data, num.trees = 21, seed = 13,
+      Species ~ .,
+      data = data,
+      num.trees = 21,
+      seed = 13,
       probability = probability
     )
     raw <- predict_model(model, newdata, type = "raw")
@@ -22,7 +25,11 @@ test_that("ranger classifiers return one predicted class per row", {
 test_that("ranger votes use the trees requested without needing OOB estimates", {
   skip_if_not_installed("ranger")
   model <- ranger::ranger(
-    Species ~ ., data = iris, num.trees = 20, seed = 13, oob.error = FALSE
+    Species ~ .,
+    data = iris,
+    num.trees = 20,
+    seed = 13,
+    oob.error = FALSE
   )
   prob <- predict_model(model, iris[1, 1:4], type = "prob", num.trees = 5)
 
@@ -37,8 +44,12 @@ test_that("numeric ranger classes retain their original values", {
 
   for (probability in c(FALSE, TRUE)) {
     model <- ranger::ranger(
-      Species ~ ., data = data, num.trees = 21, seed = 13,
-      classification = TRUE, probability = probability
+      Species ~ .,
+      data = data,
+      num.trees = 21,
+      seed = 13,
+      classification = TRUE,
+      probability = probability
     )
     newdata <- data[1, 1:4]
     raw <- predict_model(model, newdata, type = "raw")
