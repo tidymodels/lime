@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `predict_model()` now returns one class per row for raw ranger predictions. Class probabilities use the requested number of trees and no longer require out-of-bag estimates (#226).
+
 * `explain()` now returns real tibbles, and tibble is a dependency. The unused lifecycle dependency was removed.
 
 * Removed the unused glue dependency.

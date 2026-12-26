@@ -210,19 +210,29 @@ predict_model.H2OModel <- function(x, newdata, type, ...) {
 #' @export
 predict_model.ranger <- function(x, newdata, type, ...) {
   check_installed("ranger", reason = "to predict with ranger models.")
-  if (x$treetype == 'Classification') {
-    res_votes <- predict(x, data = newdata, predict.all = TRUE, ...)$predictions
-    res_votes <- t(table(res_votes, row(res_votes)))
-    classes <- colnames(x$confusion.matrix)
-    res <- matrix(
-      0,
-      nrow = nrow(res_votes),
-      ncol = length(classes),
-      dimnames = list(NULL, classes)
-    )
-    res[, as.integer(colnames(res_votes))] <- res_votes / x$num.trees
+  if (x$treetype == "Classification" && type == "prob") {
+    votes <- predict(x, data = newdata, predict.all = TRUE, ...)$predictions
+    # ranger encodes factor responses by level and numeric classes by value.
+    classes <- x$forest$levels
+    if (is.null(classes)) {
+      labels <- factor(votes, levels = sort(x$forest$class.values))
+    } else {
+      labels <- factor(votes, levels = seq_along(classes), labels = classes)
+    }
+    res <- unclass(table(row(votes), labels)) / ncol(votes)
   } else {
     res <- predict(x, data = newdata, ...)$predictions
+    if (x$treetype == "Probability estimation") {
+      classes <- colnames(res) %||% x$forest$class.values
+      if (type == "raw") {
+        res <- classes[max.col(res, ties.method = "first")]
+        if (!is.null(x$forest$levels)) {
+          res <- factor(res, levels = x$forest$levels)
+        }
+      } else {
+        colnames(res) <- classes
+      }
+    }
   }
   switch(
     type,
