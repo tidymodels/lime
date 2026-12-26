@@ -30,6 +30,15 @@
       Warning:
       `labels` and `n_labels` are ignored when explaining regression models.
 
+# explain.data.frame() errors when predictions contain NA
+
+    Code
+      explain(data[3, ], explainer, n_features = 2, n_permutations = 20)
+    Condition
+      Error in `explain()`:
+      ! Predictions contain some `NA`s.
+      i This can happen when `x` has missing values that the model does not handle.
+
 # model_type() errors for unsupported models
 
     Code

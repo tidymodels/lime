@@ -28,6 +28,23 @@ test_that("explain() warns when labels are given for regression", {
   )
 })
 
+test_that("explain.data.frame() errors when predictions contain NA", {
+  data <- data.frame(num = as.numeric(1:20), int = 20:1)
+  model <- as_regressor(structure(list(), class = "na_model"))
+  local_mocked_bindings(
+    predict_model = \(x, newdata, type, ...) {
+      data.frame(Response = newdata$num + newdata$int)
+    }
+  )
+  explainer <- lime(data, model)
+  data$num[3] <- NA
+
+  expect_snapshot(
+    explain(data[3, ], explainer, n_features = 2, n_permutations = 20),
+    error = TRUE
+  )
+})
+
 test_that("model_type() errors for unsupported models", {
   expect_snapshot(
     model_type(structure(list(), class = "unknown_model")),
