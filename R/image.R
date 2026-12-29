@@ -178,8 +178,9 @@ explain.imagefile <- function(
     res
   })
   res <- do.call(rbind, res)
-  class(res$data) <- 'bitmap_list'
-  class(res$feature_value) <- 'superpixel_list'
+  # The classes must also inherit from list for tibble/vctrs to subset them
+  class(res$data) <- c('bitmap_list', 'list')
+  class(res$feature_value) <- c('superpixel_list', 'list')
   res <- res[, c(
     'model_type',
     'case',
@@ -226,7 +227,8 @@ is.image_explainer <- function(x) inherits(x, 'image_explainer')
     package = 'lime'
   ))
   exp$data <- list(magick::image_convert(img, type = 'TrueColorAlpha')[[1]])
-  class(exp$data) <- 'bitmap_list'
+  class(exp$data) <- c('bitmap_list', 'list')
+  class(exp$feature_value) <- c('superpixel_list', 'list')
   exp
 }
 

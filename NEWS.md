@@ -2,6 +2,14 @@
 
 * `explain()` now returns real tibbles, and tibble is a dependency. The unused lifecycle dependency was removed.
 
+* `plot_image_explanation()` no longer fails on image explanations when tibble is loaded. The `data` and `feature_value` columns now also inherit from `list`, which tibble requires to subset them.
+
+* The plotting functions no longer use ggplot2 features that are deprecated (`aes_()` and `size` in `element_rect()`), and ggplot2 3.4.0 or later is now required (#212). `plot_explanations()` no longer warns about a missing `label` column for regression explanations.
+
+* `as_regressor()` now keeps the original class of the model, like `as_classifier()` does, so wrapped models can be used with their `predict()` method.
+
+* `predict_model()` for parsnip models now returns a `Response` column when `type = "raw"`, like the other methods, and predicts classes for classification models (#211).
+
 * Removed the unused glue dependency.
 
 * Errors, warnings and messages now use cli, and checks for optional packages use `rlang::check_installed()` (#198).

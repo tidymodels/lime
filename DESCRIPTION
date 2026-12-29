@@ -28,7 +28,7 @@ Depends:
     R (>= 4.1)
 Imports:
     cli,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     glmnet,
     gower,
     grDevices,
@@ -40,7 +40,8 @@ Imports:
     stringi,
     tibble,
     tools
-Suggests: 
+Suggests:
+    caret,
     covr,
     h2o,
     htmlwidgets,
@@ -49,12 +50,14 @@ Suggests:
     magick,
     MASS,
     mlr,
+    parsnip,
     ranger,
+    rpart,
     rmarkdown,
     sessioninfo,
     shiny,
     shinythemes,
-    testthat (>= 3.0.0),
+    testthat (>= 3.3.0),
     text2vec,
     xgboost
 LinkingTo: 
