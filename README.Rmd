@@ -51,6 +51,26 @@ The `lime` package for R does not aim to be a line-by-line port of its Python
 counterpart. Instead it takes the ideas laid out in the original code and 
 implements them in an API that is idiomatic to R.
 
+## Differences from the Python package
+
+While both packages implement the same underlying method, the R package differs
+from the Python package in a number of ways:
+
+- Instead of separate explainer classes such as `LimeTabularExplainer` and
+  `LimeTextExplainer`, `lime` provides a single `lime()` generic with methods
+  for tabular data (`data.frame`), text (`character`), and images
+  (`imagefile`), along with an `explain()` generic. Models are supported through
+  `predict_model()` and `model_type()` methods, with built-in methods for
+  models from `caret`, `parsnip`, and `mlr`.
+- Explanations are returned as tidy data frames rather than Python
+  `Explanation` objects. Visualisation is handled by ggplot2-based functions
+  such as `plot_features()`, `plot_explanations()`,
+  `plot_text_explanations()`, and `plot_image_explanation()`, as well as the
+  `interactive_text_explanations()` Shiny app.
+- Not every utility from the Python package is implemented. In particular,
+  there is no equivalent of the Python package's `submodular_pick` for
+  selecting a representative set of explanations.
+
 ## An example
 Out of the box `lime` supports a long range of models, e.g. those created with
 caret, parsnip, and mlr. Support for unsupported models are easy to achieve by 
