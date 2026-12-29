@@ -40,7 +40,7 @@ types supported by lime."><meta property="og:image" content="https://lime.data-i
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li class="dropdown-header">Release notes</li>
+  <ul class="dropdown-menu"><li class="dropdown-header">Release notes</li>
     <li>
       <a href="https://www.data-imaginist.com/2018/lime-v0-4-the-kitten-picture-edition/" class="external-link">Version 0.4.0</a>
     </li>
@@ -68,7 +68,7 @@ types supported by lime."><meta property="og:image" content="https://lime.data-i
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Create a model explanation function based on training data</h1>
-    <small class="dont-index">Source: <a href="https://github.com/tidymodels/lime/blob/main/R/a_dataframe.R" class="external-link"><code>R/a_dataframe.R</code></a>, <a href="https://github.com/tidymodels/lime/blob/main/R/character.R" class="external-link"><code>R/character.R</code></a>, <a href="https://github.com/tidymodels/lime/blob/main/R/image.R" class="external-link"><code>R/image.R</code></a>, and 1 more</small>
+    <small class="dont-index">Source: <a href="https://github.com/tidymodels/lime/blob/main/R/character.R" class="external-link"><code>R/character.R</code></a>, <a href="https://github.com/tidymodels/lime/blob/main/R/dataframe.R" class="external-link"><code>R/dataframe.R</code></a>, <a href="https://github.com/tidymodels/lime/blob/main/R/image.R" class="external-link"><code>R/image.R</code></a>, and 1 more</small>
     <div class="hidden name"><code>lime.Rd</code></div>
     </div>
 
@@ -80,7 +80,17 @@ types supported by lime.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'data.frame'</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'character'</span></span>
+<span><span class="fu">lime</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">model</span>,</span>
+<span>  preprocess <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tokenization <span class="op">=</span> <span class="va">default_tokenize</span>,</span>
+<span>  keep_word_position <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'data.frame'</span></span>
 <span><span class="fu">lime</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">model</span>,</span>
@@ -89,16 +99,6 @@ types supported by lime.</p>
 <span>  n_bins <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  quantile_bins <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  use_density <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'character'</span></span>
-<span><span class="fu">lime</span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  <span class="va">model</span>,</span>
-<span>  preprocess <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  tokenization <span class="op">=</span> <span class="va">default_tokenize</span>,</span>
-<span>  keep_word_position <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -126,6 +126,19 @@ explained.</p></dd>
 expected from the model.</p></dd>
 
 
+<dt id="arg-tokenization">tokenization<a class="anchor" aria-label="anchor" href="#arg-tokenization"></a></dt>
+<dd><p>function used to tokenize text for the permutations.</p></dd>
+
+
+<dt id="arg-keep-word-position">keep_word_position<a class="anchor" aria-label="anchor" href="#arg-keep-word-position"></a></dt>
+<dd><p>set to <code>TRUE</code> if to keep order of words. Warning:
+each word will be replaced by <code>word_position</code>.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Arguments passed on to methods</p></dd>
+
+
 <dt id="arg-bin-continuous">bin_continuous<a class="anchor" aria-label="anchor" href="#arg-bin-continuous"></a></dt>
 <dd><p>Should continuous variables be binned when making the explanation</p></dd>
 
@@ -141,19 +154,6 @@ expected from the model.</p></dd>
 <dt id="arg-use-density">use_density<a class="anchor" aria-label="anchor" href="#arg-use-density"></a></dt>
 <dd><p>If <code>bin_continuous = FALSE</code> should continuous data be sampled using a kernel density estimation. If not, continuous features are expected to follow a normal distribution.</p></dd>
 
-
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Arguments passed on to methods</p></dd>
-
-
-<dt id="arg-tokenization">tokenization<a class="anchor" aria-label="anchor" href="#arg-tokenization"></a></dt>
-<dd><p>function used to tokenize text for the permutations.</p></dd>
-
-
-<dt id="arg-keep-word-position">keep_word_position<a class="anchor" aria-label="anchor" href="#arg-keep-word-position"></a></dt>
-<dd><p>set to <code>TRUE</code> if to keep order of words. Warning:
-each word will be replaced by <code>word_position</code>.</p></dd>
-
 </dl></div>
     <div id="value">
     <h2>Value</h2>
@@ -163,27 +163,7 @@ explain model predictions.</p>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Explaining a model based on tabular data</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link">MASS</a></span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">iris_test</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">iris_train</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">iris_lab</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[[</span><span class="fl">5</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="co"># Create linear discriminant model on iris data</span></span></span>
-<span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lda.html" class="external-link">lda</a></span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">iris_lab</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co"># Create explanation object</span></span></span>
-<span class="r-in"><span><span class="va">explanation</span> <span class="op">&lt;-</span> <span class="fu">lime</span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># This can now be used together with the explain method</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="explain.html">explain</a></span><span class="op">(</span><span class="va">iris_test</span>, <span class="va">explanation</span>, n_labels <span class="op">=</span> <span class="fl">1</span>, n_features <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 13</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   model_type    case  label label_prob model_r2 model_intercept model_prediction</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> classificati… 1     seto…          1    0.532           0.107             1.01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> classificati… 1     seto…          1    0.532           0.107             1.01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: feature &lt;chr&gt;, feature_value &lt;dbl&gt;, feature_weight &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   feature_desc &lt;chr&gt;, data &lt;list&gt;, prediction &lt;list&gt;</span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Explaining a model based on text data</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Purpose is to classify sentences from scientific publications</span></span></span>
@@ -217,6 +197,26 @@ explain model predictions.</p>
 <span class="r-in"><span><span class="co"># which makes sense regarding the task.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">explanations</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="co"># Explaining a model based on tabular data</span></span></span>
+<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://www.stats.ox.ac.uk/pub/MASS4/" class="external-link">MASS</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">iris_test</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">iris_train</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">iris_lab</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[[</span><span class="fl">5</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="co"># Create linear discriminant model on iris data</span></span></span>
+<span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/MASS/man/lda.html" class="external-link">lda</a></span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">iris_lab</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Create explanation object</span></span></span>
+<span class="r-in"><span><span class="va">explanation</span> <span class="op">&lt;-</span> <span class="fu">lime</span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">model</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># This can now be used together with the explain method</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="explain.html">explain</a></span><span class="op">(</span><span class="va">iris_test</span>, <span class="va">explanation</span>, n_labels <span class="op">=</span> <span class="fl">1</span>, n_features <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 13</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model_type    case  label label_prob model_r2 model_intercept model_prediction</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> classificati… 1     seto…          1    0.532           0.107             1.01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> classificati… 1     seto…          1    0.532           0.107             1.01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: feature &lt;chr&gt;, feature_value &lt;dbl&gt;, feature_weight &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   feature_desc &lt;chr&gt;, data &lt;list&gt;, prediction &lt;list&gt;</span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tensorflow.rstudio.com/" class="external-link">keras</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">abind</span><span class="op">)</span></span></span>

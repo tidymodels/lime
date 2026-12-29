@@ -42,7 +42,7 @@ the latter the model must respond to the model_type() generic."><meta property="
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li class="dropdown-header">Release notes</li>
+  <ul class="dropdown-menu"><li class="dropdown-header">Release notes</li>
     <li>
       <a href="https://www.data-imaginist.com/2018/lime-v0-4-the-kitten-picture-edition/" class="external-link">Version 0.4.0</a>
     </li>
@@ -131,7 +131,7 @@ membership. For <code>model_type()</code> a character string. Either <code>'regr
 <li><p><code>lda</code> from MASS (used for low-dependency examples)</p></li>
 </ul><p>If your model is not one of the above you'll need to implement support
 yourself. If the model has a predict interface mimicking that of
-<code>predict.train()</code> from <code>caret</code>, it will be enough to wrap your model in
+<code><a href="https://rdrr.io/pkg/caret/man/predict.train.html" class="external-link">predict.train()</a></code> from <code>caret</code>, it will be enough to wrap your model in
 <code><a href="as_classifier.html">as_classifier()</a></code>/<code><a href="as_classifier.html">as_regressor()</a></code> to gain support. Otherwise you'll need
 need to implement a <code>predict_model()</code> method and potentially a <code>model_type()</code>
 method (if the latter is omitted the model should be wrapped in

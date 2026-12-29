@@ -59,7 +59,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li class="dropdown-header">Release notes</li>
     <li>
       <a href="https://www.data-imaginist.com/2018/lime-v0-4-the-kitten-picture-edition/" class="external-link">Version 0.4.0</a>
@@ -124,7 +124,7 @@
 <span><span class="va">iris_lab</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[[</span><span class="fl">5</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="op">-</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
 <span><span class="co"># Create Random Forest model on iris data</span></span>
-<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">train</span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">iris_lab</span>, method <span class="op">=</span> <span class="st">'rf'</span><span class="op">)</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/caret/man/train.html" class="external-link">train</a></span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">iris_lab</span>, method <span class="op">=</span> <span class="st">'rf'</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create an explainer object</span></span>
 <span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/lime.html">lime</a></span><span class="op">(</span><span class="va">iris_train</span>, <span class="va">model</span><span class="op">)</span></span>
