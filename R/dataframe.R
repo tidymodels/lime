@@ -266,7 +266,7 @@ explain.data.frame <- function(
 is.data_frame_explainer <- function(x) inherits(x, 'data_frame_explainer')
 
 gower_distances <- function(permutations, feature_type) {
-  keep <- !feature_type %in% c("date_time", "constant")
+  keep <- !feature_type[names(permutations)] %in% c("date_time", "constant")
   # Leave Gower's diagnostic intact if there are no varying features.
   if (any(keep)) {
     permutations <- permutations[, keep, drop = FALSE]
