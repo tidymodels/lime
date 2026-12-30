@@ -186,11 +186,11 @@ explain.data.frame <- function(
   res <- lapply(seq_along(case_ind), \(ind) {
     i <- case_ind[[ind]]
     if (dist_fun == 'gower') {
-      sim <- 1 -
-        (gower_dist(
-          case_perm[i[1], , drop = FALSE],
-          case_perm[i, , drop = FALSE]
-        ))^gower_pow
+      distances <- gower_distances(
+        case_perm[i, , drop = FALSE],
+        explainer$feature_type
+      )
+      sim <- 1 - distances^gower_pow
     }
     perms <- numerify(
       case_perm[i, ],
@@ -264,6 +264,15 @@ explain.data.frame <- function(
   tibble::as_tibble(res)
 }
 is.data_frame_explainer <- function(x) inherits(x, 'data_frame_explainer')
+
+gower_distances <- function(permutations, feature_type) {
+  keep <- !feature_type[names(permutations)] %in% c("date_time", "constant")
+  # Leave Gower's diagnostic intact if there are no varying features.
+  if (any(keep)) {
+    permutations <- permutations[, keep, drop = FALSE]
+  }
+  gower_dist(permutations[1, , drop = FALSE], permutations)
+}
 
 numerify <- function(x, type, bin_continuous, bin_cuts) {
   setNames(

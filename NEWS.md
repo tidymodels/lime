@@ -1,5 +1,7 @@
 # lime (development version)
 
+* `explain()` no longer triggers redundant Gower warnings for date, date-time and constant numeric features when other features can be permuted (#223).
+
 * `explain()` now returns real tibbles, and tibble is a dependency. The unused lifecycle dependency was removed.
 
 * `plot_image_explanation()` no longer fails on image explanations when tibble is loaded. The `data` and `feature_value` columns now also inherit from `list`, which tibble requires to subset them.

@@ -388,6 +388,36 @@ test_that("explain() explains regression models", {
   expect_length(explanation$prediction, 4)
 })
 
+test_that("Gower distances ignore features held fixed during permutation", {
+  permutations <- data.frame(
+    day = as.Date("2020-01-01"),
+    x = c(1, 2, 5),
+    time = as.POSIXct("2020-01-01", tz = "UTC"),
+    fixed = 7L
+  )
+  types <- c(
+    day = "date_time",
+    x = "numeric",
+    time = "date_time",
+    fixed = "constant"
+  )
+
+  expect_no_warning(d <- gower_distances(permutations, types))
+  expect_equal(d, c(0, 0.25, 1))
+
+  subset <- permutations[c("x", "day")]
+  expect_no_warning(reordered <- gower_distances(subset, types))
+  expect_equal(reordered, d)
+})
+
+test_that("Gower still warns about unexpected zero ranges", {
+  permutations <- data.frame(x = 1:3, y = 2)
+  expect_warning(
+    gower_distances(permutations, c(x = "integer", y = "numeric")),
+    "zero or non-finite range"
+  )
+})
+
 test_that("explain() supports other distance functions", {
   explainer <- iris_explainer()
 
